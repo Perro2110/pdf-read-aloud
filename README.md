@@ -2,6 +2,22 @@
 
 Un lettore di PDF ad alta voce: carichi un PDF e una voce lo legge evidenziando parola per parola. Interfaccia minimale in stile giornale, in bianco e nero. Tutto gira nel browser: i PDF non lasciano mai il dispositivo.
 
+## Avvio rapido
+
+Serve solo Python 3 (già presente su macOS e Linux). Dalla cartella del progetto:
+
+```bash
+./avvia.sh
+```
+
+avvia l'app e la apre nel browser. Per chiuderla:
+
+```bash
+./chiudi.sh
+```
+
+Se la porta 8765 è occupata, scegline un'altra: `PORTA=8899 ./avvia.sh`.
+
 ## Uso
 
 - Trascina un PDF nella pagina, oppure fai clic per sceglierlo.
@@ -16,15 +32,11 @@ I PDF scansionati (solo immagini, senza testo selezionabile) non sono supportati
 - **Open source (Piper)**: voce neurale eseguita nel browser. Al primo uso scarica il modello (circa 60 MB) da Hugging Face e lo conserva nel browser. L'evidenziazione delle parole è stimata sulla durata di ogni frase. Funziona solo se la pagina è servita via http(s).
 - **Di sistema**: le voci installate sul dispositivo. L'evidenziazione è esatta, ma la voce cambia da un dispositivo all'altro.
 
-## Pubblicazione ed esecuzione in locale
+## Pubblicazione
 
-L'app è un unico file, `index.html`: basta attivare GitHub Pages sul repository. In locale:
+L'app è un unico file, `index.html`: basta attivare GitHub Pages sul repository (Settings → Pages → ramo `main`).
 
-```bash
-python3 -m http.server 8000
-```
-
-e poi apri `http://localhost:8000`. Aprendo il file con doppio clic funzionano solo le voci di sistema.
+Aprendo `index.html` con doppio clic funzionano solo le voci di sistema: per la voce Piper usa `./avvia.sh` o la pagina pubblicata.
 
 ## Crediti e licenze
 

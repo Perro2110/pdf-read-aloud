@@ -1,46 +1,43 @@
 # Il Lettore
 
-Un lettore di PDF ad alta voce: carichi un PDF e una voce lo legge evidenziando parola per parola. Interfaccia minimale in stile giornale, in bianco e nero. Tutto gira nel browser: i PDF non lasciano mai il dispositivo.
+A PDF reader that reads aloud. You load a PDF and a voice reads it, highlighting each word as it goes. The look is that of a newspaper, black and white and minimal.
 
-## Avvio rapido
+Everything runs in the browser: your PDFs never leave the device. The interface is in Italian; it reads Italian and English.
 
-Serve solo Python 3 (già presente su macOS e Linux). Dalla cartella del progetto:
+## Quick start
 
-```bash
-./avvia.sh
-```
-
-avvia l'app e la apre nel browser. Per chiuderla:
+You only need Python 3. From the project folder:
 
 ```bash
-./chiudi.sh
+./avvia.sh     # start the app and open it in the browser
+./chiudi.sh    # close it
 ```
 
-Se la porta 8765 è occupata, scegline un'altra: `PORTA=8899 ./avvia.sh`.
+If port 8765 is taken, choose another one: `PORTA=8899 ./avvia.sh`.
 
-## Uso
+## Use
 
-- Trascina un PDF nella pagina, oppure fai clic per sceglierlo.
-- **Leggi / Pausa** (o barra spaziatrice); frecce ← → per saltare di frase.
-- Clic su una parola per far partire la lettura da lì.
-- Lingua (italiano o inglese), voce e velocità si scelgono dalla barra in basso.
+- Drag a PDF onto the page, or click to choose one.
+- **Leggi / Pausa** or the space bar plays and pauses. The ← and → keys skip a sentence.
+- Click a word to start reading from there.
+- Language, voice and speed are in the bar at the bottom.
 
-I PDF scansionati (solo immagini, senza testo selezionabile) non sono supportati.
+Scanned PDFs, which are only images with no selectable text, are not supported.
 
-## Voci
+## Voices
 
-- **Open source (Piper)**: voce neurale eseguita nel browser. Al primo uso scarica il modello (circa 60 MB) da Hugging Face e lo conserva nel browser. L'evidenziazione delle parole è stimata sulla durata di ogni frase. Funziona solo se la pagina è servita via http(s).
-- **Di sistema**: le voci installate sul dispositivo. L'evidenziazione è esatta, ma la voce cambia da un dispositivo all'altro.
+- **Open source (Piper)**: a neural voice that runs in the browser. The first time, it downloads the model (about 60 MB) from Hugging Face and keeps it in the browser. Word highlighting is estimated from the length of each sentence. It only works when the page is served over http(s).
+- **System**: the voices installed on your device. Highlighting is exact, but the voice changes from one device to another.
 
-## Pubblicazione
+## Publish it
 
-L'app è un unico file, `index.html`: basta attivare GitHub Pages sul repository (Settings → Pages → ramo `main`).
+The app is a single file, `index.html`. Turn on GitHub Pages for the repository (Settings → Pages → branch `main`) and it is online.
 
-Aprendo `index.html` con doppio clic funzionano solo le voci di sistema: per la voce Piper usa `./avvia.sh` o la pagina pubblicata.
+If you open `index.html` with a double click, only the system voices work. For Piper, use `./avvia.sh` or the published page.
 
-## Crediti e licenze
+## Credits and licences
 
-- Codice dell'app: licenza MIT (vedi `LICENSE`).
-- [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) per l'estrazione del testo.
-- [vits-web](https://github.com/diffusionstudio/vits-web) (MIT) e [Piper](https://github.com/rhasspy/piper) per la sintesi vocale.
-- I modelli delle singole voci Piper hanno ciascuno la propria licenza: vedi [piper-voices](https://huggingface.co/rhasspy/piper-voices).
+- The app's code is under the MIT licence, see [`LICENSE`](LICENSE).
+- [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) extracts the text.
+- [vits-web](https://github.com/diffusionstudio/vits-web) (MIT) and [Piper](https://github.com/rhasspy/piper) make the speech.
+- Each Piper voice model has its own licence, see [piper-voices](https://huggingface.co/rhasspy/piper-voices).
